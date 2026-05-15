@@ -1,0 +1,35 @@
+apiVersion: kapro.io/v1alpha1
+kind: Pipeline
+metadata:
+  name: checkout-retail
+spec:
+  stages:
+    - name: pilot-stores
+      selector:
+        matchLabels:
+          retail.kapro.io/store-class: pilot
+    - name: germany-stores
+      selector:
+        matchLabels:
+          kapro.io/tier: production
+          kapro.io/country: de
+      dependsOn:
+        - stage: pilot-stores
+          requiredSoakTime: 1h
+          strategy: all
+      gate:
+        mode: manual
+        approval:
+          required: true
+          approvers: ["retail-sre"]
+    - name: global-stores
+      selector:
+        matchLabels:
+          kapro.io/tier: production
+      strategy:
+        maxParallel: 25
+      dependsOn:
+        - stage: germany-stores
+          requiredSoakTime: 2h
+          strategy: all
+

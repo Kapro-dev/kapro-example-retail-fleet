@@ -1,0 +1,17 @@
+apiVersion: kapro.io/v1alpha1
+kind: MemberCluster
+metadata:
+  name: pilot-store-berlin
+  labels:
+    kapro.io/tier: canary
+    kapro.io/region: europe-west3
+    kapro.io/country: de
+    retail.kapro.io/store-class: pilot
+spec:
+  actuator:
+    mode: pull
+    backend: flux
+    pull:
+      ociRepository: app-bundle
+      namespace: flux-system
+

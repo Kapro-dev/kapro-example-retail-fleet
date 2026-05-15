@@ -1,0 +1,11 @@
+apiVersion: kapro.io/v1alpha1
+kind: Approval
+metadata:
+  name: checkout-platform-5-28-0-checkout-platform-5-28-0-main-germany-stores-store-de-001
+spec:
+  release: checkout-platform-5-28-0
+  target: store-de-001
+  ref: checkout-platform-5-28-0-main-germany-stores-store-de-001
+  approvedBy: retail-sre
+  comment: "Pilot stores passed soak and checkout KPIs."
+

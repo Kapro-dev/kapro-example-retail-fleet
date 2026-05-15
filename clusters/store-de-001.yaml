@@ -1,0 +1,17 @@
+apiVersion: kapro.io/v1alpha1
+kind: MemberCluster
+metadata:
+  name: store-de-001
+  labels:
+    kapro.io/tier: production
+    kapro.io/region: europe-west3
+    kapro.io/country: de
+    retail.kapro.io/store-class: standard
+spec:
+  actuator:
+    mode: pull
+    backend: flux
+    pull:
+      ociRepository: app-bundle
+      namespace: flux-system
+

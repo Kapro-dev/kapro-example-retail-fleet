@@ -1,0 +1,40 @@
+apiVersion: kapro.io/v1alpha1
+kind: KaproBundle
+metadata:
+  name: checkout-platform
+spec:
+  registries:
+    - name: retail
+      url: oci://registry.example.com/retail/charts
+      provider: generic
+      interval: 5m
+  components:
+    - name: pos-server
+      version: "5.28.0"
+      repo: retail
+      targetNamespace: workloads
+      wave: 0
+    - name: store-device-controller
+      chartName: sdc
+      version: "5.28.0"
+      repo: retail
+      targetNamespace: workloads
+      wave: 1
+      dependsOn: ["pos-server"]
+    - name: keycloak
+      version: "26.2.5"
+      repo: retail
+      targetNamespace: workloads
+      shared: true
+      prune: false
+  defaults:
+    timeout: 15m
+    retries: 3
+  overrides:
+    - selector:
+        retail.kapro.io/store-class: pilot
+      component: pos-server
+      values:
+        canary:
+          enabled: true
+
