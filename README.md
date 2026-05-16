@@ -1,7 +1,7 @@
 # Kapro Example: Retail Fleet
 
 This repository models a retail checkout rollout across store and regional
-clusters.
+clusters using Argo CD as the existing deployment backend.
 
 ```mermaid
 flowchart LR
@@ -30,8 +30,11 @@ Pipelines select clusters by these labels instead of hard-coding every store.
 
 ```bash
 kubectl apply -f clusters/
-kubectl apply -f bundles/
+kubectl apply -f backends/
+kubectl apply -f sources/
 kubectl apply -f pipelines/
 kubectl apply -f releases/
 ```
 
+Argo `ApplicationSet` environment files remain the source of truth for store
+rollouts. Kapro promotes the version fields and records fleet progress.

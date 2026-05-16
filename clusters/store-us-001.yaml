@@ -8,10 +8,11 @@ metadata:
     kapro.io/country: us
     retail.kapro.io/store-class: standard
 spec:
-  actuator:
+  delivery:
     mode: pull
-    backend: flux
-    pull:
-      ociRepository: app-bundle
-      namespace: flux-system
-
+    backendRef: argo
+    parameters:
+      namespace: argocd
+      applicationSelector.pos-server: kapro.io/country=us
+      applicationSelector.store-device-controller: kapro.io/country=us
+      applicationSelector.keycloak: kapro.io/country=us

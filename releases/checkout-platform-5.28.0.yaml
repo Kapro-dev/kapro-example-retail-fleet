@@ -3,9 +3,10 @@ kind: Release
 metadata:
   name: checkout-platform-5-28-0
 spec:
-  version: "oci://registry.example.com/bundles/checkout-platform@sha256:a1b2c3d4"
+  version: "5.28.0"
+  versions:
+    keycloak: "26.2.5"
   pipelines:
     - name: main
       pipeline: checkout-retail
   timeout: 8h
-

@@ -1,0 +1,22 @@
+apiVersion: kapro.io/v1alpha1
+kind: PromotionSource
+metadata:
+  name: checkout-platform
+spec:
+  backendRef: argo
+  units:
+    - name: pos-server
+      backendKind: GitJSONField
+      namespace: argocd
+      sourcePath: argocd/applicationsets/store-checkout.yaml
+      versionField: argocd/environments/*.json:posServerVersion
+    - name: store-device-controller
+      backendKind: GitJSONField
+      namespace: argocd
+      sourcePath: argocd/applicationsets/store-checkout.yaml
+      versionField: argocd/environments/*.json:sdcVersion
+    - name: keycloak
+      backendKind: GitJSONField
+      namespace: argocd
+      sourcePath: argocd/applicationsets/store-checkout.yaml
+      versionField: argocd/environments/*.json:keycloakVersion

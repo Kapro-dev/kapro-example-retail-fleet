@@ -1,0 +1,40 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: store-checkout
+  namespace: argocd
+  labels:
+    kapro.io/import: "true"
+    team: retail-checkout
+spec:
+  generators:
+    - git:
+        repoURL: https://github.com/Kapro-dev/kapro-example-retail-fleet.git
+        revision: main
+        files:
+          - path: argocd/environments/*.json
+  template:
+    metadata:
+      name: "store-checkout-{{store}}"
+      labels:
+        kapro.io/import: "true"
+        kapro.io/managed-by: kapro
+        kapro.io/authorized-source: checkout-platform
+        team: retail-checkout
+        retail.kapro.io/store-class: "{{storeClass}}"
+        kapro.io/country: "{{country}}"
+    spec:
+      project: retail
+      destination:
+        name: "{{cluster}}"
+        namespace: workloads
+      sources:
+        - repoURL: oci://registry.example.com/retail/charts
+          chart: pos-server
+          targetRevision: "{{posServerVersion}}"
+        - repoURL: oci://registry.example.com/retail/charts
+          chart: sdc
+          targetRevision: "{{sdcVersion}}"
+        - repoURL: oci://registry.example.com/retail/charts
+          chart: keycloak
+          targetRevision: "{{keycloakVersion}}"
